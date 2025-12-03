@@ -60,4 +60,11 @@ public class FacultyController {
         }
         return ResponseEntity.ok(deletedFaculty);
     }
+
+    @GetMapping("/search")
+    public Collection<Faculty> findByNameOrColorIgnoreCase(
+            @RequestParam String name,
+            @RequestParam String color) {
+        return facultyService.findByNameOrColorIgnoreCase(name, color);
+    }
 }
