@@ -60,4 +60,11 @@ public class StudentController {
         }
         return ResponseEntity.ok(deletedStudent);
     }
+
+    @GetMapping("/age-between")
+    public Collection<Student> findByAgeBetween(
+            @RequestParam int min,
+            @RequestParam int max){
+        return studentService.findByAgeBetween(min, max);
+    }
 }
