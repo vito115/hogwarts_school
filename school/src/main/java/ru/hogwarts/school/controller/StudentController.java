@@ -6,6 +6,7 @@ import ru.hogwarts.school.model.Student;
 import ru.hogwarts.school.service.StudentService;
 
 import java.util.Collection;
+import java.util.List;
 
 @RequestMapping("student")
 @RestController
@@ -66,5 +67,23 @@ public class StudentController {
             @RequestParam int min,
             @RequestParam int max){
         return studentService.findByAgeBetween(min, max);
+    }
+
+    @GetMapping("/count")
+    public ResponseEntity<Integer> getTotalCount() {
+        Integer count = studentService.getTotalCount();
+        return ResponseEntity.ok(count);
+    }
+
+    @GetMapping("/average-age")
+    public ResponseEntity<Double> getAverageAge() {
+        Double averageAge = studentService.getAverageAge();
+        return ResponseEntity.ok(averageAge);
+    }
+
+    @GetMapping("/last-five")
+    public ResponseEntity<List<Student>> getLastFiveStudents() {
+        List<Student> students = studentService.getLastFiveStudents();
+        return ResponseEntity.ok(students);
     }
 }
