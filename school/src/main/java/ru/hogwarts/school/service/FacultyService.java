@@ -57,4 +57,8 @@ public class FacultyService {
     public Collection<Faculty> getFacultyByColor(String color) {
         return facultyRepository.findByColorIgnoreCase(color);
     }
+
+    public Collection<Faculty> findByNameOrColorIgnoreCase(String name, String color) {
+        return facultyRepository.findByNameIgnoreCaseOrColorIgnoreCase(name, color);
+    }
 }

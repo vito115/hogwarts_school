@@ -1,10 +1,10 @@
 package ru.hogwarts.school.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Objects;
 
 @Entity
@@ -16,8 +16,19 @@ public class Faculty {
     private String name;
     private String color;
 
-    public Faculty() {
+    @OneToMany(mappedBy = "faculty")
+    @JsonIgnore
+    private Collection<Student> students = new ArrayList<>();
 
+    public Collection<Student> getStudents() {
+        return students;
+    }
+
+    public void setStudents(Collection<Student> students) {
+        this.students = students;
+    }
+
+    public Faculty() {
     }
 
     public Faculty(Long id, String name, String color) {
