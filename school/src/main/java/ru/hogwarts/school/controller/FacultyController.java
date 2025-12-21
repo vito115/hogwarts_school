@@ -68,3 +68,4 @@ public class FacultyController {
         return facultyService.findByNameOrColorIgnoreCase(name, color);
     }
 }
+
