@@ -16,6 +16,11 @@ public class FacultyController {
         this.facultyService = facultyService;
     }
 
+    @GetMapping("/longest-name-simple")
+    public String getLongestFacultyNameSimple() {
+        return facultyService.getLongestFacultyName();
+    }
+
     @PostMapping
     public ResponseEntity<Faculty> createFaculty(@RequestBody Faculty faculty) {
         Faculty createdFaculty = facultyService.createFaculty(faculty.getName(), faculty.getColor());
@@ -60,4 +65,12 @@ public class FacultyController {
         }
         return ResponseEntity.ok(deletedFaculty);
     }
+
+    @GetMapping("/search")
+    public Collection<Faculty> findByNameOrColorIgnoreCase(
+            @RequestParam String name,
+            @RequestParam String color) {
+        return facultyService.findByNameOrColorIgnoreCase(name, color);
+    }
 }
+
