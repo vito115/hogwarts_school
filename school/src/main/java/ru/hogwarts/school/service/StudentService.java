@@ -10,6 +10,7 @@ import ru.hogwarts.school.repository.StudentRepository;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class StudentService {
@@ -110,6 +111,60 @@ public class StudentService {
             logger.error("Error fetching all students", e);
             throw e;
         }
+    }
+
+    public Collection<Student> findAll() {
+        logger.debug("Fetching all students using findAll() method");
+        try {
+            Collection<Student> students = studentRepository.findAll();
+            logger.info("Retrieved {} students using findAll()", students.size());
+            return students;
+        } catch (Exception e) {
+            logger.error("Error in findAll() method", e);
+            throw e;
+        }
+    }
+
+    public List<String> getStudentsNamesStartingWithAUppercase() {
+        logger.debug("Fetching students names starting with 'A'");
+        try {
+            Collection<Student> allStudents = findAll();
+
+            List<String> result = allStudents.stream()
+                    .filter(student -> {
+                        if (student.getName() == null || student.getName().trim().isEmpty()) {
+
+                            return false;
+                        }
+
+                        String upperName = student.getName().toUpperCase();
+                        return upperName.startsWith("A") || upperName.startsWith("А");
+                    })
+                    .map(student -> student.getName().toUpperCase())
+                    .sorted()
+                    .distinct()
+                    .collect(Collectors.toList());
+
+            logger.info("Found {} student names starting with 'A/A': {}",
+                    result.size(), result);
+            return result;
+        } catch (Exception e) {
+            logger.error("Error fetching student names starting with 'A'", e);
+            throw e;
+        }
+    }
+
+    public Double getAverageAgeSimple() {
+        Collection<Student> students = findAll();
+
+        if (students.isEmpty()) {
+            return 0.0;
+        }
+
+        return students.stream()
+                .mapToInt(Student::getAge)
+                .average()
+                .orElse(0.0);
     }
 
     public Collection<Student> getStudentsByAge(int age) {

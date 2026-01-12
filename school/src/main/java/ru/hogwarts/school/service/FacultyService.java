@@ -8,6 +8,7 @@ import ru.hogwarts.school.model.Faculty;
 import ru.hogwarts.school.repository.FacultyRepository;
 
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.Optional;
 
 @Service
@@ -143,5 +144,13 @@ public class FacultyService {
                     name, color, e);
             throw e;
         }
+    }
+
+    public String getLongestFacultyName() {
+        return facultyRepository.findAll().stream()
+                .map(Faculty::getName)
+                .filter(name -> name != null && !name.trim().isEmpty())
+                .max(Comparator.comparingInt(String::length))
+                .orElse("No faculties found");
     }
 }

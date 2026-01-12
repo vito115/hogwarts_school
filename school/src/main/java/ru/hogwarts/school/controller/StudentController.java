@@ -17,6 +17,23 @@ public class StudentController {
         this.studentService = studentService;
     }
 
+    @GetMapping("/names/starting-with-a")
+    public List<String> getStudentsNamesStartingWithA() {
+        return studentService.getStudentsNamesStartingWithAUppercase();
+    }
+
+    @GetMapping("/average-simple")
+    public Double getAverageAgeSimple() {
+        return studentService.getAverageAgeSimple();
+    }
+
+    @GetMapping("/stream-parallel")
+    public long getParallelStreamSum() {
+        return java.util.stream.LongStream.rangeClosed(1, 1_000_000L)
+                .parallel()
+                .sum();
+    }
+
     @PostMapping
     public ResponseEntity<Student> createStudent(@RequestBody Student student) {
         Student createdStudent = studentService.createStudent(student.getName(), student.getAge());
