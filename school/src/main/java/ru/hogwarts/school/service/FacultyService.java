@@ -154,3 +154,4 @@ public class FacultyService {
                 .orElse("No faculties found");
     }
 }
+
