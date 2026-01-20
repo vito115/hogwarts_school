@@ -7,7 +7,6 @@ import ru.hogwarts.school.service.StudentService;
 
 import java.util.Collection;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @RequestMapping("student")
 @RestController
@@ -106,68 +105,14 @@ public class StudentController {
     }
 
     @GetMapping("/print-parallel")
-    public ResponseEntity<String> printParallel() {
-        List<String> names = studentService.getAllStudents().stream()
-                .map(Student::getName)
-                .limit(6)
-                .collect(Collectors.toList());
-
-        while (names.size() < 6) {
-            names.add("Student " + (names.size() + 1));
-        }
-
-        System.out.println("Параллельный вывод:");
-
-        System.out.println("Основной: " + names.get(0));
-        System.out.println("Основной: " + names.get(1));
-
-        new Thread(() -> {
-            System.out.println("Поток_1: " + names.get(2));
-            System.out.println("Поток_1: " + names.get(3));
-        }).start();
-
-        new Thread(() -> {
-            System.out.println("Поток_2: " + names.get(4));
-            System.out.println("Поток_2: " + names.get(5));
-        }).start();
-
-        return ResponseEntity.ok("Запущен параллельный вывод");
+    public String printParallel() {
+        studentService.printStudentsInParallel();
+        return "Запущен параллельный вывод";
     }
 
     @GetMapping("/print-synchronized")
-    public ResponseEntity<String> printSynchronized() {
-        List<String> names = studentService.getAllStudents().stream()
-                .map(Student::getName)
-                .limit(6)
-                .collect(Collectors.toList());
-
-        while (names.size() < 6) {
-            names.add("Student " + (names.size() + 1));
-        }
-
-        System.out.println("Синхронизированный вывод:");
-
-        Object lock = new Object();
-
-        synchronized (lock) {
-            System.out.println("Основной: " + names.get(1));
-            System.out.println("Основной: " + names.get(0));
-        }
-
-        new Thread(() -> {
-            synchronized (lock) {
-            System.out.println("Поток_1: " + names.get(2));
-            System.out.println("Поток_1: " + names.get(3));
-            }
-        }).start();
-
-        new Thread(() -> {
-            synchronized (lock) {
-            System.out.println("Поток_2: " + names.get(4));
-            System.out.println("Поток_2: " + names.get(5));
-            }
-        }).start();
-
-        return ResponseEntity.ok("Запущен синхроннизированный вывод");
+    public String printSynchronized() {
+        studentService.printStudentsSynchronized();
+        return "Запущен синхроннизированный вывод";
     }
 }

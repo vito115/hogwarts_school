@@ -227,4 +227,64 @@ public class StudentService {
             throw e;
         }
     }
+
+    public void printStudentsInParallel() {
+        List<String> names = getAllStudents().stream()
+                .map(Student::getName)
+                .limit(6)
+                .collect(Collectors.toList());
+
+        while (names.size() < 6) {
+            names.add("Student " + (names.size() + 1));
+        }
+
+        System.out.println("Параллельный вывод:");
+
+        System.out.println("Основной: " + names.get(0));
+        System.out.println("Основной: " + names.get(1));
+
+        new Thread(() -> {
+            System.out.println("Поток_1: " + names.get(2));
+            System.out.println("Поток_1: " + names.get(3));
+        }).start();
+
+        new Thread(() -> {
+            System.out.println("Поток_2: " + names.get(4));
+            System.out.println("Поток_2: " + names.get(5));
+        }).start();
+    }
+
+    public void printStudentsSynchronized() {
+        List<String> names = getAllStudents().stream()
+                .map(Student::getName)
+                .limit(6)
+                .collect(Collectors.toList());
+
+        while (names.size() < 6) {
+            names.add("Student " + (names.size() + 1));
+        }
+
+        System.out.println("Синхронизированный вывод:");
+
+        Object lock = new Object();
+
+        synchronized (lock) {
+            System.out.println("Основной: " + names.get(1));
+            System.out.println("Основной: " + names.get(0));
+        }
+
+        new Thread(() -> {
+            synchronized (lock) {
+                System.out.println("Поток_1: " + names.get(2));
+                System.out.println("Поток_1: " + names.get(3));
+            }
+        }).start();
+
+        new Thread(() -> {
+            synchronized (lock) {
+                System.out.println("Поток_2: " + names.get(4));
+                System.out.println("Поток_2: " + names.get(5));
+            }
+        }).start();
+    }
 }
